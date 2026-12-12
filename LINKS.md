@@ -1,8 +1,8 @@
 # Project Links
 
 ## Student Information
-- **Name:** [Your full name]
-- **Student ID:** [Your student ID]
+- **Name:** Naol Meherete
+- **Student ID:** 041296107
 - **Course:** CST8916
 
 ## GitHub Repositories
