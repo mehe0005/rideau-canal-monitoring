@@ -1,81 +1,182 @@
 # Rideau Canal Real-Time Ice Monitoring System
 
-## Project Overview
+## 1. Project Overview
 
-This project demonstrates a real-time IoT monitoring system for the Rideau Canal Skateway.
+This project demonstrates a real-time IoT monitoring system for the Rideau Canal Skateway. It uses three simulated sensors at Dow's Lake, Fifth Avenue, and the National Arts Centre (NAC) to monitor ice and weather conditions.
 
-Three simulated IoT sensors collect ice and weather measurements at:
-- Dow's Lake
-- Fifth Avenue
-- National Arts Centre (NAC)
+The system collects sensor readings, processes them using Azure Stream Analytics, stores the results in Azure, and displays them through a web dashboard.
 
-Sensor readings are sent to Azure IoT Hub, processed using Azure Stream Analytics, and stored in Azure Cosmos DB and Azure Blob Storage. A Node.js dashboard displays current safety conditions and historical trends.
+**Note:** Sensor readings are simulated and do not represent actual ice conditions.
 
-**Note:** All sensor readings are simulated and are not actual measurements of Rideau Canal ice conditions.
+## 2. Student Information
 
-## Architecture
+- **Name:** [Your full name]
+- **Student ID:** [Your student ID]
+- **Course:** CST8916 – Remote Data and Real-time Applications
 
-The system follows this data flow:
+## 3. System Architecture
 
-1. Python sensor simulator generates readings every 10 seconds.
-2. Azure IoT Hub receives sensor telemetry.
+```mermaid
+flowchart TD
+    A[Python Sensor Simulator]
+    B[Azure IoT Hub]
+    C[Azure Stream Analytics]
+    D[Azure Cosmos DB]
+    E[Azure Blob Storage]
+    F[Node.js Dashboard]
+    G[Azure App Service]
+
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    D --> F
+    F --> G
+```
+
+### Data Flow
+
+1. Python generates sensor readings every 10 seconds.
+2. Azure IoT Hub receives the sensor data.
 3. Azure Stream Analytics processes readings using five-minute tumbling windows.
-4. Aggregated results are stored in:
-   - Azure Cosmos DB for dashboard queries.
-   - Azure Blob Storage for historical archiving.
-5. Node.js dashboard retrieves data from Cosmos DB and displays safety conditions and trends.
+4. Aggregated results are stored in Cosmos DB and Blob Storage.
+5. The Node.js dashboard retrieves data from Cosmos DB and displays sensor conditions and trends.
 
-## Safety Rules
+### Azure Services
 
-| Status | Conditions |
+- **IoT Hub:** Receives sensor telemetry.
+- **Stream Analytics:** Processes and aggregates incoming data.
+- **Cosmos DB:** Stores processed sensor data.
+- **Blob Storage:** Archives historical JSON data.
+- **App Service:** Hosts the web dashboard.
+
+## 4. Implementation
+
+### Sensor Simulation
+
+Three simulated devices monitor:
+
+- Ice thickness (cm)
+- Surface temperature (°C)
+- Snow accumulation (cm)
+- External temperature (°C)
+
+Readings are sent as JSON every 10 seconds.
+
+[Sensor Simulation Repository](https://github.com/mehe0005/rideau-canal-sensor-simulation)
+
+### Stream Analytics
+
+Sensor readings are grouped into five-minute tumbling windows.
+
+The system calculates:
+- Average, minimum, and maximum ice thickness.
+- Average, minimum, and maximum surface temperature.
+- Maximum snow accumulation.
+- Average external temperature.
+- Total reading count.
+
+**Safety Status Rules:**
+
+| Status | Condition |
 |---|---|
-| Safe | Average ice thickness >= 30 cm AND average surface temperature <= -2°C |
-| Caution | Average ice thickness >= 25 cm AND average surface temperature <= 0°C |
+| Safe | Average ice >= 30 cm and surface temperature <= -2°C |
+| Caution | Average ice >= 25 cm and surface temperature <= 0°C |
 | Unsafe | All other conditions |
 
-## Azure Resources
+### Data Storage
 
-| Resource | Name |
+**Cosmos DB**
+- Database: `RideauCanalDB`
+- Container: `SensorAggregations`
+- Partition key: `/location`
+
+**Blob Storage**
+- Container: `historical-data`
+- Format: JSON
+- Stores historical aggregation results.
+
+### Web Dashboard
+
+The dashboard is built using Node.js, Express, HTML, CSS, JavaScript, and Chart.js.
+
+Features include:
+- Three sensor location cards.
+- Safety status indicators.
+- Overall safety status.
+- Automatic refresh every 30 seconds.
+- Ice thickness and surface temperature trend charts for the last hour.
+
+[Dashboard Repository](https://github.com/mehe0005/rideau-canal-dashboard)
+
+[Open Live Dashboard](https://rideau-canal-dashboard-nm-g9gfe9hga5gsb2fm.belgiumcentral-01.azurewebsites.net)
+
+## 5. Setup Instructions
+
+### Sensor Simulator
+
+1. Clone the sensor simulation repository.
+2. Install the Python dependencies using `pip install -r requirements.txt`.
+3. Configure the IoT Hub device connection strings in `.env`.
+4. Run `python sensor_simulator.py`.
+
+### Dashboard
+
+1. Clone the dashboard repository.
+2. Run `npm install`.
+3. Configure the Cosmos DB credentials in `.env`.
+4. Run `node server.js`.
+5. Open `http://localhost:3000`.
+
+See the individual repositories for configuration details.
+
+## 6. Results and Testing
+
+The system was successfully tested with all three simulated sensor devices.
+
+Testing confirmed:
+- Sensor telemetry was received by Azure IoT Hub.
+- Stream Analytics processed five-minute aggregations.
+- Cosmos DB stored processed results.
+- Blob Storage received historical JSON files.
+- The deployed dashboard displayed sensor readings, safety statuses, and historical charts.
+
+Sample dashboard results showed Safe and Caution conditions across the three locations.
+
+## 7. Challenges and Solutions
+
+| Challenge | Solution |
 |---|---|
-| Resource Group | `rg-rideau-canal` |
-| IoT Hub | `rideau-canal-iot-NM` |
-| Stream Analytics | `rideau-canal-stream-NM` |
-| Cosmos DB | `rideau-canal-cosmos-nm` |
-| Database | `RideauCanalDB` |
-| Container | `SensorAggregations` |
-| Storage Account | `rideaucanalstoragenm` |
-| Blob Container | `historical-data` |
-| App Service | `rideau-canal-dashboard-NM` |
+| IoT device connection issues | Configured individual device connection strings. |
+| Stream Analytics output issues | Tested the query and verified output in Cosmos DB and Blob Storage. |
+| Dashboard deployment errors | Updated Azure App Service configuration and deployment settings. |
+| Dashboard displaying no data | Restarted the sensor simulator and verified the data pipeline. |
 
-## GitHub Repositories
+## 8. Screenshots
 
-- [Main Project Documentation](https://github.com/mehe0005/rideau-canal-monitoring)
-- [Sensor Simulation](https://github.com/mehe0005/rideau-canal-sensor-simulation)
-- [Dashboard Application](https://github.com/mehe0005/rideau-canal-dashboard)
+Screenshots of the implementation and testing are included in the `screenshots` folder.
 
-## Live Dashboard
+- IoT Hub devices and telemetry metrics.
+- Stream Analytics query and running status.
+- Cosmos DB documents.
+- Blob Storage historical files.
+- Local dashboard.
+- Deployed Azure dashboard.
 
-[Open Rideau Canal Monitoring Dashboard](https://rideau-canal-dashboard-nm-g9gfe9hga5gsb2fm.belgiumcentral-01.azurewebsites.net)
+## 9. Video Demonstration
 
-## Screenshots
+**Video:** [Insert unlisted YouTube video link]
 
-Project screenshots will be added to this repository.
+The demonstration covers the architecture, sensor simulation, Azure services, data processing, storage, and live dashboard.
 
-## Technologies Used
+## 10. AI Tools Disclosure
 
-- Python
-- Node.js and Express
-- Azure IoT Hub
-- Azure Stream Analytics
-- Azure Cosmos DB
-- Azure Blob Storage
-- Azure App Service
-- GitHub Actions
+ChatGPT was used to assist with code development, debugging, Azure configuration guidance, and documentation.
 
-## AI Usage Disclosure
+The implementation was tested in Azure, and the project was reviewed and verified during development.
 
-AI tools, including ChatGPT, were used to assist with code development, troubleshooting, documentation, and project guidance. All implementation and project results were tested against the Azure environment.
+## 11. References
 
-## Project Status
-
-The sensor simulation, Azure data processing pipeline, data storage, and deployed dashboard have been implemented and tested.
+- [Microsoft Azure Documentation](https://learn.microsoft.com/azure/)
+- [Azure IoT Device SDK for Python](https://github.com/Azure/azure-iot-sdk-python)
+- [Azure Cosmos DB Documentation](https://learn.microsoft
