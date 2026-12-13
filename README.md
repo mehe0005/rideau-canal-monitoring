@@ -158,7 +158,7 @@ Screenshots of the implementation and testing are included in the `screenshots` 
 
 ## 9. Video Demonstration
 
-**Video:** [Insert unlisted YouTube video link]
+**Video:** https://youtu.be/BhyQlHLO1ZA
 
 The demonstration covers the architecture, sensor simulation, Azure services, data processing, storage, and live dashboard.
 
