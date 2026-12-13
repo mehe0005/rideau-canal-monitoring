@@ -156,13 +156,6 @@ Sample dashboard results showed Safe and Caution conditions across the three loc
 
 Screenshots of the implementation and testing are included in the `screenshots` folder.
 
-- IoT Hub devices and telemetry metrics.
-- Stream Analytics query and running status.
-- Cosmos DB documents.
-- Blob Storage historical files.
-- Local dashboard.
-- Deployed Azure dashboard.
-
 ## 9. Video Demonstration
 
 **Video:** [Insert unlisted YouTube video link]
@@ -171,12 +164,13 @@ The demonstration covers the architecture, sensor simulation, Azure services, da
 
 ## 10. AI Tools Disclosure
 
-ChatGPT was used to assist with code development, debugging, Azure configuration guidance, and documentation.
-
-The implementation was tested in Azure, and the project was reviewed and verified during development.
+AI was used to assist with some code development, debugging, and documentation.
 
 ## 11. References
 
 - [Microsoft Azure Documentation](https://learn.microsoft.com/azure/)
 - [Azure IoT Device SDK for Python](https://github.com/Azure/azure-iot-sdk-python)
-- [Azure Cosmos DB Documentation](https://learn.microsoft
+- [Azure Cosmos DB Documentation](https://learn.microsoft.com/azure/cosmos-db/)
+- [Azure Stream Analytics Documentation](https://learn.microsoft.com/azure/stream-analytics/)
+- [Chart.js Documentation](https://www.chartjs.org/docs/)
+- [Node.js Documentation](https://nodejs.org/docs/)
