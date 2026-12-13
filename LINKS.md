@@ -22,4 +22,4 @@ https://rideau-canal-dashboard-nm-g9gfe9hga5gsb2fm.belgiumcentral-01.azurewebsit
 
 ## Video Demonstration
 
-[Insert YouTube video link]
+https://youtu.be/BhyQlHLO1ZA
