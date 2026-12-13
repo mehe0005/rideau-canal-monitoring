@@ -10,8 +10,8 @@ The system collects sensor readings, processes them using Azure Stream Analytics
 
 ## 2. Student Information
 
-- **Name:** [Your full name]
-- **Student ID:** [Your student ID]
+- **Name:** Naol Meherete
+- **Student ID:** 041296107
 - **Course:** CST8916 – Remote Data and Real-time Applications
 
 ## 3. System Architecture
